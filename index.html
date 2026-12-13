@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V. Yashwand — Java Developer &amp; Video Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@800;900&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- MATRIX RAIN -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- FLOATING PIXEL SPARKS -->
+    <div class="pixel-sparks" id="sparks"></div>
+
+    <!-- XP BAR -->
+    <div class="xp-bar-wrap">
+      <span class="xp-label">XP</span>
+      <div class="xp-track"><div class="xp-fill"></div></div>
+      <span class="xp-label">LVL 4</span>
+    </div>
+    <!-- HERO BG -->
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#home">YASHWAND</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#editing" onclick="closeMenu()">Editing</a></li>
+        <li><a href="#internship" onclick="closeMenu()">Internship</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+      <button
+        class="hamburger"
+        id="hamburger"
+        onclick="toggleMenu()"
+        aria-label="Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero-inner">
+        <div class="hero-label reveal">Java Developer + Editor</div>
+        <h1 class="hero-name reveal" data-text="V.YASHWAND">
+          V.YASH<span>WAND</span>
+        </h1>
+        <p class="hero-tagline reveal">
+          Java Developer · Video Editor · Backend Engineer
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary">View Work</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="hero-social reveal">
+          <a href="#contact-form" data-goto-form="true" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://github.com/VYashwand" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/in/YASHWAND" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / PHOTO -->
+    <section id="about">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo-frame"></div>
+        <div class="about-photo-placeholder">
+          <img
+            src="image.jpg"
+            alt="Yashwand"
+            onerror="this.style.display='none'"
+          />
+
+          <span class="ph-label" id="ph-label-fallback"
+            >Add image.jpg to project</span
+          >
+        </div>
+        <div class="about-glow"></div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-tag reveal">Who I Am</div>
+        <h2 class="reveal">Developer<br /><span>&amp; Editor</span></h2>
+        <p class="reveal">
+          I'm a passionate Java developer who loves building robust, scalable,
+          and efficient backend systems. I specialize in Java-based applications,
+          RESTful APIs, and database-driven solutions with a strong focus on
+          clean architecture and performance.
+        </p>
+        <p class="reveal">
+          With a solid background in C, C++, Java, and web technologies like
+          HTML, CSS, and JavaScript, I bring strong fundamentals to every
+          project. I work confidently with MongoDB and MySQL to design and
+          optimize data-driven applications.
+        </p>
+        <p class="reveal">
+          Beyond code, I'm a video editor. I cut, colour-grade and sound-design
+          short-form and long-form content, and I bring the same discipline to
+          a timeline that I bring to a codebase: structure, pacing and clean
+          output. Being both lets me build tools and tell stories.
+        </p>
+        <div class="about-stats reveal">
+          <div>
+            <div class="about-stat-num">3+</div>
+            <div class="about-stat-label">Java Projects</div>
+          </div>
+          <div>
+            <div class="about-stat-num">2+</div>
+            <div class="about-stat-label">Internships</div>
+          </div>
+          <div>
+            <div class="about-stat-num">6+</div>
+            <div class="about-stat-label">Tech Stacks</div>
+          </div>
+          <div>
+            <div class="about-stat-num">🎬</div>
+            <div class="about-stat-label">Video Editor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header reveal">
+        <div class="section-tag">What I Do</div>
+        <div class="section-title">Skills</div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+300 XP</span>
+          <span class="skill-icon">☕</span>
+          <div class="skill-name">Java</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="92"></div>
+          </div>
+          <div class="skill-desc">
+            OOP · Data Structures · Collections · Spring Boot · Multithreading
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+200 XP</span>
+          <span class="skill-icon">🍃</span>
+          <div class="skill-name">MongoDB</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="82"></div>
+          </div>
+          <div class="skill-desc">
+            NoSQL · Aggregation · Atlas · CRUD · Indexing
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+180 XP</span>
+          <span class="skill-icon">🗄️</span>
+          <div class="skill-name">MySQL</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="85"></div>
+          </div>
+          <div class="skill-desc">
+            Relational DB · Joins · Stored Procedures · JDBC · Normalization
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+150 XP</span>
+          <span class="skill-icon">🌐</span>
+          <div class="skill-name">HTML / CSS</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="88"></div>
+          </div>
+          <div class="skill-desc">
+            Semantic HTML5 · Flexbox · Grid · Responsive Design · Animations
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+160 XP</span>
+          <span class="skill-icon">🖥️</span>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="80"></div>
+          </div>
+          <div class="skill-desc">
+            ES6+ · DOM · Fetch API · Async/Await · Event Handling
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+180 XP</span>
+          <span class="skill-icon">💾</span>
+          <div class="skill-name">C / C++</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="78"></div>
+          </div>
+          <div class="skill-desc">
+            Systems Programming · Memory Management · Pointers · OOP
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+200 XP</span>
+          <span class="skill-icon">🎬</span>
+          <div class="skill-name">Video Editing</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="88"></div>
+          </div>
+          <div class="skill-desc">
+            CapCut · Cutting · Pacing · Storytelling
+          </div>
+        </div>
+        <div class="skill-cell reveal">
+          <span class="dmg-num">+170 XP</span>
+          <span class="skill-icon">✨</span>
+          <div class="skill-name">Motion &amp; Color</div>
+          <div class="skill-level">
+            <div class="skill-fill" data-width="76"></div>
+          </div>
+          <div class="skill-desc">
+            CapCut · Colour Grading · Titles · Sound Design
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header reveal">
+        <div class="section-tag">My Work</div>
+        <div class="section-title">Projects</div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Card 1: XAI Firewall Project -->
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background:#06060f;padding:0;flex-direction:column;justify-content:stretch;align-items:stretch;overflow:hidden;">
+            <!-- Header bar -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(200,255,0,0.05);border-bottom:1px solid rgba(200,255,0,0.12);">
+              <div style="display:flex;align-items:center;gap:8px;font-family:'Bebas Neue',sans-serif;letter-spacing:3px;color:#c8ff00;font-size:0.95rem;">
+                <span>🛡️</span> XAI FIREWALL
+              </div>
+              <div style="display:flex;gap:5px;">
+                <span style="width:7px;height:7px;border-radius:50%;background:#ff3cac;display:inline-block;"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:#c8ff00;display:inline-block;animation:pulse 1.5s ease-in-out infinite;"></span>
+              </div>
+            </div>
+            <!-- Status badges -->
+            <div style="display:flex;gap:8px;padding:10px 14px 0;">
+              <div style="padding:4px 10px;border:1px solid rgba(200,255,0,0.35);border-radius:3px;font-size:9px;letter-spacing:2px;color:#c8ff00;animation:btnPulse 2.5s infinite;">⚡ THREAT BLOCKED</div>
+              <div style="padding:4px 10px;border:1px solid rgba(0,212,255,0.35);border-radius:3px;font-size:9px;letter-spacing:2px;color:#00d4ff;animation:btnPulse 2.5s 0.8s infinite;">🤖 LLM ANALYZING</div>
+            </div>
+            <!-- LLM explanation panel -->
+            <div style="margin:10px 14px 0;background:rgba(255,255,255,0.04);border:1px solid rgba(200,255,0,0.14);border-radius:4px;padding:9px 11px;font-size:9.5px;letter-spacing:0.8px;color:#c0c0dc;line-height:1.8;flex:1;">
+              <div><span style="color:#c8ff00;font-weight:bold;">WHY: </span>High-entropy payload on port 4444 matches C2 beacon pattern.</div>
+              <div style="margin-top:4px;"><span style="color:#00d4ff;font-weight:bold;">WHAT: </span>DRL agent scored threat 0.87 — action: BLOCK. DQN features: Dest Port, Packet Size.</div>
+            </div>
+            <!-- Footer -->
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px 10px;font-size:8.5px;letter-spacing:2px;color:#9090b8;">
+              <span style="width:5px;height:5px;border-radius:50%;background:#c8ff00;display:inline-block;animation:pulse 1.2s infinite;"></span>
+              LOCAL LLM · OFFLINE · ZERO DATA LEAK
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">LM Studio</span>
+              <span class="project-tag">PyTorch</span>
+              <span class="project-tag">DRL / DQN</span>
+              <span class="project-tag">Scapy</span>
+              <span class="project-tag">SQLite</span>
+            </div>
+            <div class="project-name">XAI Firewall</div>
+            <div class="project-desc">
+              Explainable AI firewall that captures live network packets, uses a
+              Deep Reinforcement Learning (DQN) agent to decide Allow / Block /
+              Isolate, then queries a <em>local</em> LM Studio LLM to explain
+              <em>what</em> the threat is and <em>why</em> it was flagged — in
+              plain language. Zero data leaves the device.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Library Management System -->
+        <div class="project-card reveal">
+          <div
+            class="project-thumb"
+            style="
+              background: #080d14;
+              padding: 20px;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
+            <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+              <div style="display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#c8ff00;font-size:1rem;">
+                <span style="font-size:1.5rem;">📚</span> LIBRARY SYSTEM
+              </div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(200,255,0,0.12);">
+                  <span style="font-size:11px;color:#c8ff00;letter-spacing:1px;">📗 Clean Code</span>
+                  <span style="font-size:9px;color:#00d4ff;letter-spacing:1px;">AVAILABLE</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(255,60,172,0.12);">
+                  <span style="font-size:11px;color:#ff3cac;letter-spacing:1px;">📘 Design Patterns</span>
+                  <span style="font-size:9px;color:#ff3cac;letter-spacing:1px;">BORROWED</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid rgba(0,212,255,0.12);">
+                  <span style="font-size:11px;color:#e8e8f0;letter-spacing:1px;">📙 Java OOP</span>
+                  <span style="font-size:9px;color:#00d4ff;letter-spacing:1px;">AVAILABLE</span>
+                </div>
+              </div>
+              <div style="font-size:9px;letter-spacing:2px;color:#9090b8;text-align:center;">3 USERS · 124 BOOKS · 17 BORROWED</div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">JDBC</span>
+              <span class="project-tag">OOP</span>
+            </div>
+            <div class="project-name">Library Management</div>
+            <div class="project-desc">
+              Console-based library management system in Java with full CRUD
+              operations, member registration, book borrow/return tracking, fine
+              calculation, and MySQL database persistence via JDBC.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Food Waste Donation System -->
+        <div class="project-card reveal">
+          <div
+            class="project-thumb"
+            style="background: #060d10; padding: 18px; flex-direction: column"
+          >
+            <div class="map-demo">
+              <div class="map-grid"></div>
+              <div class="map-pin donor" style="top: 28%; left: 18%">
+                🍱<span class="ping"></span>
+              </div>
+              <div class="map-pin ngo" style="top: 62%; left: 68%">
+                🏠<span class="ping ping2"></span>
+              </div>
+              <div class="map-pin rider">
+                🛵<span class="ping ping3"></span>
+              </div>
+              <svg
+                class="map-route"
+                viewBox="0 0 200 100"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M36,28 Q90,10 136,62"
+                  stroke="#c8ff00"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-dasharray="5 3"
+                  class="route-line"
+                />
+                <path
+                  d="M80,46 Q112,58 136,62"
+                  stroke="#00d4ff"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-dasharray="5 3"
+                  class="route-line2"
+                />
+              </svg>
+              <div class="map-status">
+                <span class="map-dot"></span>3 donations nearby
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">MongoDB</span>
+              <span class="project-tag">Maps API</span>
+              <span class="project-tag">Socket.io</span>
+            </div>
+            <div class="project-name">Food Waste Donation</div>
+            <div class="project-desc">
+              Real-time platform connecting food donors with NGOs using smart
+              geo-routing. Live rider tracking, instant notifications, and
+              optimized last-mile delivery navigation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITING -->
+    <section id="editing">
+      <div class="section-header reveal">
+        <div class="section-tag">Behind The Cut</div>
+        <div class="section-title">Editing</div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background:#080d14;flex-direction:column;align-items:stretch;justify-content:center;padding:18px;">
+            <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#c8ff00;font-size:1rem;margin-bottom:10px;">🎞️ SHOWREEL</div>
+            <div style="position:relative;height:60px;border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(255,255,255,.03);"><div style="position:absolute;left:4%;width:30%;top:6px;height:12px;border-radius:2px;background:#c8ff00;opacity:.8;"></div><div style="position:absolute;left:36%;width:22%;top:6px;height:12px;border-radius:2px;background:#00d4ff;opacity:.8;"></div><div style="position:absolute;left:60%;width:34%;top:6px;height:12px;border-radius:2px;background:#ff3cac;opacity:.8;"></div><div style="position:absolute;left:8%;width:40%;top:24px;height:12px;border-radius:2px;background:#9090b8;opacity:.8;"></div><div style="position:absolute;left:52%;width:38%;top:24px;height:12px;border-radius:2px;background:#00d4ff;opacity:.8;"></div><div style="position:absolute;left:4%;width:92%;top:42px;height:12px;border-radius:2px;background:#c8ff00;opacity:.8;"></div>
+              <div style="position:absolute;top:0;bottom:0;width:2px;background:#ff3cac;animation:playhead 4s linear infinite;"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span class="project-tag">CapCut</span><span class="project-tag">Color Grading</span><span class="project-tag">Sound Design</span></div>
+            <div class="project-name">Showreel</div>
+            <div class="project-desc">A short reel of my best cuts. Replace this text with what the reel covers and link the video.</div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background:#080d14;flex-direction:column;align-items:stretch;justify-content:center;padding:18px;">
+            <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#c8ff00;font-size:1rem;margin-bottom:10px;">📱 SHORT-FORM EDITS</div>
+            <div style="position:relative;height:60px;border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(255,255,255,.03);"><div style="position:absolute;left:4%;width:18%;top:6px;height:12px;border-radius:2px;background:#ff3cac;opacity:.8;"></div><div style="position:absolute;left:24%;width:14%;top:6px;height:12px;border-radius:2px;background:#c8ff00;opacity:.8;"></div><div style="position:absolute;left:40%;width:26%;top:6px;height:12px;border-radius:2px;background:#00d4ff;opacity:.8;"></div><div style="position:absolute;left:70%;width:24%;top:6px;height:12px;border-radius:2px;background:#ff3cac;opacity:.8;"></div><div style="position:absolute;left:10%;width:60%;top:24px;height:12px;border-radius:2px;background:#9090b8;opacity:.8;"></div><div style="position:absolute;left:4%;width:92%;top:42px;height:12px;border-radius:2px;background:#c8ff00;opacity:.8;"></div>
+              <div style="position:absolute;top:0;bottom:0;width:2px;background:#ff3cac;animation:playhead 4s linear infinite;"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span class="project-tag">Reels</span><span class="project-tag">Shorts</span><span class="project-tag">Captions</span></div>
+            <div class="project-name">Short-Form Edits</div>
+            <div class="project-desc">Fast-paced vertical edits with tight pacing, motion captions and sound-synced cuts for social platforms.</div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background:#080d14;flex-direction:column;align-items:stretch;justify-content:center;padding:18px;">
+            <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#c8ff00;font-size:1rem;margin-bottom:10px;">🖼️ POSTER DESIGN</div>
+            <div style="position:relative;height:60px;border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(255,255,255,.03);"><div style="position:absolute;left:4%;width:40%;top:6px;height:12px;border-radius:2px;background:#00d4ff;opacity:.8;"></div><div style="position:absolute;left:46%;width:48%;top:6px;height:12px;border-radius:2px;background:#c8ff00;opacity:.8;"></div><div style="position:absolute;left:4%;width:30%;top:24px;height:12px;border-radius:2px;background:#ff3cac;opacity:.8;"></div><div style="position:absolute;left:38%;width:58%;top:24px;height:12px;border-radius:2px;background:#9090b8;opacity:.8;"></div><div style="position:absolute;left:4%;width:92%;top:42px;height:12px;border-radius:2px;background:#00d4ff;opacity:.8;"></div>
+              <div style="position:absolute;top:0;bottom:0;width:2px;background:#ff3cac;animation:playhead 4s linear infinite;"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span class="project-tag">Canva</span><span class="project-tag">Adobe Photoshop</span></div>
+            <div class="project-name">Poster Design</div>
+            <div class="project-desc">Event, promo and social posters designed in Canva and Adobe tools, with bold typography, balanced layouts and consistent branding.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section id="internship">
+      <div class="section-header reveal">
+        <div class="section-tag">Experience</div>
+        <div class="section-title">Internship</div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- CODSOFT -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">July 2024 — Aug 2024</span>
+              <span class="timeline-type">Java Developer Intern</span>
+            </div>
+            <div class="timeline-company">
+              CODSOFT<span class="timeline-location">· Online</span>
+            </div>
+            <div class="timeline-desc">
+              Completed a Java internship at CODSOFT building four
+              console-based Java applications from scratch.
+              <strong style="color:#c8ff00;">Number Guessing Game</strong> —
+              random number challenge with hot/cold hints and multi-round
+              scoring.
+              <strong style="color:#c8ff00;">ATM System</strong> — OOP-based
+              ATM with BankAccount class handling deposit, withdrawal, and
+              balance checks with full input validation.
+              <strong style="color:#c8ff00;">Student Grade Calculator</strong>
+              — computes total marks, average percentage, and letter grade
+              (A+ to F) across multiple subjects.
+              <div class="timeline-tags">
+                <span class="project-tag">Java</span>
+                <span class="project-tag">OOP</span>
+                <span class="project-tag">Scanner</span>
+                <span class="project-tag">Console Apps</span>
+                <span class="project-tag">Input Validation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMGLITZ -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">July 2025 — Aug 2025</span>
+              <span class="timeline-type">Web Development Intern</span>
+            </div>
+            <div class="timeline-company">
+              EMGLITZ<span class="timeline-location">· Salem, Junction</span>
+            </div>
+            <div class="timeline-desc">
+              Worked as a Web Development intern, designing and building a
+              complete personal developer portfolio from the ground up.
+              Crafted a responsive, animated single-page portfolio featuring
+              a hero section, skills grid with animated progress bars,
+              project showcase cards, internship timeline, and contact form.
+              Applied modern HTML5, CSS animations, and vanilla JavaScript
+              for scroll-reveal effects and smooth navigation.
+              <div class="timeline-tags">
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Responsive Design</span>
+                <span class="project-tag">Portfolio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-block reveal">
+        <div class="contact-heading">Let's<br /><span>Connect</span></div>
+        <p class="contact-sub">
+          Looking to hire a Java developer, commission a video edit, or just chat?
+          Drop me a message.
+        </p>
+
+        <div class="contact-links">
+          <a class="contact-link" href="#contact-form" data-goto-form="true">
+            <span class="contact-link-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </span>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">yashwandvelmurugan@gmail.com</div>
+              <div class="contact-link-hint">Click to message me ↓</div>
+            </div>
+          </a>
+          <a
+            class="contact-link"
+            href="https://github.com/VYashwand"
+            target="_blank"
+          >
+            <span class="contact-link-icon contact-link-icon--gh">
+              <i class="fa-brands fa-github"></i>
+            </span>
+            <div>
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">github.com/VYashwand</div>
+            </div>
+          </a>
+          <a
+            class="contact-link"
+            href="https://linkedin.com/in/YASHWAND"
+            target="_blank"
+          >
+            <span class="contact-link-icon contact-link-icon--li">
+              <i class="fa-brands fa-linkedin"></i>
+            </span>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/YASHWAND</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="contact-divider"><span>or send a message</span></div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-group">
+            <label class="form-label" for="cf-name">Name</label>
+            <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+            <span class="form-error" data-for="name"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-email">Email</label>
+            <input class="form-input" id="cf-email" name="email" type="email" placeholder="your@email.com" autocomplete="email" required />
+            <span class="form-error" data-for="email"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-message">Message <span class="char-count" id="char-count">0 / 500</span></label>
+            <textarea class="form-textarea" id="cf-message" name="message" maxlength="500" placeholder="Tell me about your project..." required></textarea>
+            <span class="form-error" data-for="message"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="send-btn" style="width: fit-content">Send Message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <div><span class="status-dot"></span>Available for work</div>
+      <div>Java Developer · Video Editor</div>
+      <div id="clock">--:--</div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
